@@ -2509,27 +2509,31 @@ Consider the following chart:
 #BPMCHANGE 60
 #MEASURE 4/4
 1,
-#JPOSSCROLL 1.000 10 1
+#GOGOSTART
 #DELAY 1.000
-#JPOSSCROLL 2.000 20 1
+#GOGOEND
+#GOGOSTART
 #DELAY 2.000
-#JPOSSCROLL 3.000 40 1
+#GOGOEND
+#GOGOSTART
 2,
 #END
 ```
 
 * In TaikoJiro 1 and 2, `#DELAY` is inserted immediately after the start of the last measure division, or the start of the chart if `#DELAY` is placed at the beginning of the chart:
-  * | Event | The note <br> `1` | 1st <br> `#DELAY` | 2nd <br> `#DELAY` | The duration <br> for `1` | 1st <br> `#JPOSSCROLL` | 2nd <br> `#JPOSSCROLL` | 3rd <br> `#JPOSSCROLL` | The note <br> `2` | The duration <br> for `2` | `#END`
+  * | Event | The note <br> `1` | 1st <br> `#DELAY` | 2nd <br> `#DELAY` | The duration <br> for `1` | 1st <br> `#GOGOSTART` | 2nd <br> `#GOGOSTART` | 3rd <br> `#GOGOSTART` | The note <br> `2` | The duration <br> for `2` | `#END`
     | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
     | Start time (sec) | 0 | 0 | 1 | 3 | 7 | 7 | 7 | 7 | 7 | 11
     | Occupied <br> Duration (sec) | 0 | 1 | 2 | 4 | 0 | 0 | 0 | 0 | 4 | 0
   * The notes and bar lines in HBScroll stop scrolling from 0 second to 3 second.
+  * The 3 `#GOGOSTART`s start at the same time.
 * In TJAPlayer2 for PC, `#DELAY` is inserted directly at the [definition cursor](#definition-cursor-and-played-time):
-  * | Event | The note <br> `1` | The duration <br> for `1` | 1st <br> `#JPOSSCROLL` | 1st <br> `#DELAY` | 2nd <br> `#JPOSSCROLL` | 2nd <br> `#DELAY` | 3rd <br> `#JPOSSCROLL` | The note <br> `2` | The duration <br> for `2` | `#END`
+  * | Event | The note <br> `1` | The duration <br> for `1` | 1st <br> `#GOGOSTART` | 1st <br> `#DELAY` | 2nd <br> `#GOGOSTART` | 2nd <br> `#DELAY` | 3rd <br> `#GOGOSTART` | The note <br> `2` | The duration <br> for `2` | `#END`
     | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
     | Start time (sec) | 0 | 0 | 4 | 4 | 5 | 5 | 7 | 7 | 7 | 11
     | Occupied <br> Duration (sec) | 0 | 4 | 0 | 1 | 0 | 2 | 0 | 0 | 4 | 0
   * In TJAPlayer2 for PC (until Ver2018052000) and TJAPlayer3, notes and bar lines in HBScroll do not stop scrolling, but the `#DELAY`s are active from 4 second to 7 second.
+  * The 3 `#GOGOSTART`s start at different times.
 
 #### Compatibility Issues
 
