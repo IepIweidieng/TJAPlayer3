@@ -17,8 +17,8 @@ This article is still *in construction* and will be updated at times. It's recom
 
 Also see [TODO](#todo) for known issues and planned changes of this article.
 
-This article also contains unimplemented proposals, including tentative proposals by the main maintainer of this article and known proposals by simulator developers.
-* These proposals are explicitly expressed to be *Proposal*s and may be subject to changes.
+This article also contains unimplemented proposals, explicitly marked by either *Proposal* or *proposed* and may be subject to changes.
+* Tentative proposals by the main maintainer of this article and known proposals by simulator developers are included.
 * The mark *Proposal* or *Proposed* will be removed after it is supported by (functional in) one of known simulators.
 * See [Proposers](#proposers) for the list of proposers for proposals listed in this article.
 
@@ -5647,7 +5647,7 @@ Listed in alphabetic dictionary order.
 Screen name used for *proposal* | Other screen names | Notes
 --- | --- | ---
 barrier | barrier15300 | Main maintainer of TaikoManyGimmicks
-IID | Iweidieng Iep | Main maintainer of this article
+IID | Iweidieng Iep | &bull; Main maintainer of this article <br> &bull; One of developers of OpenTaiko (0auBSQ)
 Komi | 0auBSQ, <ruby>申<rt>mou</rt>し<rt>shi</rt>コ<rt>ko</rt>ミ<rt>mi</rt></ruby> | Main maintainer of OpenTaiko (0auBSQ)
 
 ## References
