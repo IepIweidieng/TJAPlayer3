@@ -1,7 +1,7 @@
 # TJA Format and on
 
 * First created: 2022-02-01 (UTC+8)
-* Last changed: 2026-11-25 (UTC+8)
+* Last changed: 2026-12-13 (UTC+8)
 
 Main maintainer of this article: [@IepIweidieng](https://github.com/IepIweidieng)
 
@@ -17,7 +17,10 @@ This article is still *in construction* and will be updated at times. It's recom
 
 Also see [TODO](#todo) for known issues and planned changes of this article.
 
-This article also contains unimplemented proposals, including tentative proposals by the main maintainer of this article and known proposals by simulator developers. These proposals are explicitly expressed to be *Proposal*s and may be subject to changes. See [Proposers](#proposers) for the list of proposers for proposals listed in this article.
+This article also contains unimplemented proposals, including tentative proposals by the main maintainer of this article and known proposals by simulator developers.
+* These proposals are explicitly expressed to be *Proposal*s and may be subject to changes.
+* The mark *Proposal* or *Proposed* will be removed after it is supported by (functional in) one of known simulators.
+* See [Proposers](#proposers) for the list of proposers for proposals listed in this article.
 
 See [Terminologies](#terminologies) for the explanation and conventions of some terminologies used in this article.
 
@@ -2889,8 +2892,9 @@ The arguments are whitespace-separated.
       ***Supported by***: TaikoManyGimmicks
       * Move the judgement mark to the default position, regardless of `<direction-specifier>`.
   * `<direction-specifier>` can be one of:
-    * `0`
-      / (Empty)\
+    * `0` \
+      ***Supported by***: (assumedly supported if `#JPOSSCROLL` is supported)
+      / (Empty) \
       ***Supported by***: OpenTaiko (0auBSQ) v0.6.0
       * Specify the moving direction as toward from where the notes and bar lines would scroll if `<distance-specifier>` were the argument of [the `#SCROLL` command](#scroll) when the BPM is positive.
     * `1`
