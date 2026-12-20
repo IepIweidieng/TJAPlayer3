@@ -2224,9 +2224,7 @@ As a special case, for an effect affecting the scrolling path of notechart objec
 
 #### Non-static Effect Scope
 
-The non-static effect scope is defined by the targeted game objects which are affected by the non-static effects.
-
-*Proposal* (IID): Allow the scope of non-static effects to be overridden for branch-scoped commands targeting notes & bar lines, see [*Proposal* (IID): Command Modifier](#proposal-iid-command-modifier).
+The non-static effect scope specifies which game objects are affected by the non-static effects.
 
 #### Command Effect Target
 
@@ -2293,14 +2291,12 @@ Primary Speed Factor | `bpm_at_note` | `bpm_visual` <br /> (0 during effective p
 Constant Factor on BPM Changes | Notes' and bar lines' individual drawn velocity | Ratios of notes' and bar lines' drawn distance to their beat distance | Ratios of drawn distances between Notes' and bar lines'
 Default scrolling changes of [`#BPMCHANGE`](#bpmchange) command | Set the per-note or per–bar-line base BPM of at-or-after notes and bar lines | Suddenly change the apparent base BPM of all notes & all bar lines | (No changes)
 Default scrolling changes of [`#DELAY`](#delay) command | (No changes) | Pause the scrolling if positive and effective; <br> (no changes) if negative | (No changes)
-Mode-invariant velocity-changing command | [`#SCROLL <value>`](#scroll) | [`#HISPEED <value>`](#hispeed) | (*Proposal* (IID)) [`#SPEED <value>; *:*; <changing-duration>`](#proposal-iid-speed)
+Mode-invariant velocity-changing command | [`#SCROLL <value>`](#scroll) | [`#HISPEED <value>`](#hispeed) | (*Proposal* (IID)) [`#SPEED <value>`](#proposal-iid-speed), combined with [`#GRADATION`](#gradation)
 Analogous Timing Segment in SSC Format | (None) | `#SCROLLS:;` | `#SPEEDS:;`
 
 In OutFox, the Taiko-like scrolling mode can be achieved by using CAMod (AMod/"Average BPM Scroll Mode" with constant per-note or per–bar-line scrolling speed), and the scrolling speed could be approximated with the BPM parameter set to 4 × the average BPM of the notechart when verified on v0.5.0 pre043 a17.
 
 See [Sign of Timing Commands](#sign-of-timing-commands) for the behavior of timing commands with different sign of values.
-
-*Proposal* (IID): See [*Proposal* (IID): Command Modifier](#proposal-iid-command-modifier) for the syntax for mode-invariant commands.
 
 #### Compatibility Issues
 
@@ -2709,7 +2705,7 @@ Reset by [`#RESETCOMMAND`](#note--barline-commands).
 
 Suddenly change the base scrolling **speed** of notes & bar lines. In other words, suddenly change the normal scrolling velocity and direction.
 
-Targeted notes & bar lines have their distance and/or direction to the visual judgement position scaled and/or rotated. The `<approach-specifier>` from [the *proposal* (IID) Command Modifier](#proposal-iid-command-modifier) is intended to be used in conjunction.
+Targeted notes & bar lines have their distance and/or direction to the visual judgement position scaled and/or rotated. To make the effects smooth, `#SPEED` should be used with [`#GRADATION`](#gradation).
 
 If the notes & the bar lines are rotated around their center accordingly when a [`#SCROLL`](#scroll) command with complex number value is used, they are also rotated accordingly when a `#SPEED` command with complex number value is used.
 
@@ -2718,9 +2714,7 @@ If the notes & the bar lines are rotated around their center accordingly when a 
 * `#SPEED <(float)base-speed-x>`
 * `#SPEED <(complex-ri-float)base-speed-xy>`
   * The imaginary component of `<base-speed-xy>` specifies the vertical normal scrolling speed from the top to the bottom of the screen (↓). The unit is the same as `<base-speed-x>`.
-* `#SPEED <(float)base-speed>, <(number-pixel)rotation-center-x>, <(float-degrees)angle>`
-  * Set the normal scrolling velocity to `<base-speed>` and the normal scrolling direction to `<degrees-angle>` degrees (°) counterclockwise (↺) centered around the position `<rotation-center-x>` from the visual judgement position.
-* Initial value: `#SPEED 1` / `#SPEED 1+0i` / `#SPEED 1, 0, 0`
+* Initial value: `#SPEED 1` / `#SPEED 1+0i`
 
 ### #DIRECTION
 
@@ -4921,79 +4915,17 @@ The exact behavior is *simulator-dependent*.
 ***Effect branches***: current \
 ***Inspired by***: StepMania (Lua interpretation functionality)
 
-Execute the given **Lua** code with predefined variables describing the current beat position, the loaded notechart, *etc.*, when the beginning of the approach phase of the command is reached during gameplay.
+Execute the given **Lua** code with predefined variables describing the current beat position, the loaded notechart, *etc.*, when the timepoint of `<pre-approach-offset>` (specified by [`#GRADATION`](#gradation), 0 if not specified) before the command time is reached during gameplay.
 
 Intended for adding decorative visual/audio **effect**s ("**FX**s"), including changing the moving path of notes, (dis)play extra images and sounds, *etc.*
 
-Intended to be used in conjunction with [**Proposed** (IID) command modifiers](#proposal-iid-command-modifier).
+Intended to be used in conjunction with [`#GRADATION`](#gradation).
 
 The exact behavior is *simulator-dependent*.
 
 #### Argument Forms
 
 * `#LUAFX <(str)lua-code>`
-
-### *Proposal* (IID): Command Modifier
-
-[***OpenTaiko-OutFox standard spec***](#proposal-komi-spec): (non-standard) \
-***Impact level***: gimmicky ★★・・・ \
-***Scope***: (Part of a command) \
-***Scope-fineness***: (Part of a command) \
-***Effect time***: command-time + (optional) command-time&ndash;enabled object-time <sub>note-path effects</sub> \
-***Non-static effect scope***: (As specified) \
-***Effect target***: notes, bar lines, note field(s) \
-***Effect branches***: (Part of a command) \
-***Inspired by***: StepMania modifier string syntax
-
-A command modifier can be specified to certain branch-scoped commands using the following form:
-
-#### Argument Forms
-
-* `#COMMAND values; [effect-scope-specifier]; [approach-specifier]`
-  * The last semicolon-separated element(s) and trailing semicolon(s) (`;`) can be omitted:
-    * `[approach-specifier]` defaults to `0:Linear, 0:Linear`
-    * `[effect-scope-specifier]` defaults to (empty).
-
-The whitespace rule of the [comma (`,`)](#comma) also applies to the semicolon (`;`).
-
-The characters after the first semicolon (`;`) are ignored in TaikoJiro 1 but cause crashes in TaikoJiro 2 when loaded.
-
-`<effect-scope-specifier>` specifies the non-static effect scope of the command.
-
-* Format: `[command-time-scope-specifier], [object-time-scope-specifier]`
-  * The last comma-separated element(s) can be omitted.
-* `[command-time-scope-specifier]` can be one of:
-  * (Empty) &mdash; the default.
-  * `:` &mdash; (None): Affect no notechart objects.
-  * `:<(range-command-time)at-or-after>` &mdash; At-or-after: Affect notechart objects at-or-after the point.
-  * `<(range-command-time)before>:` \
-    / `<(range-command-time)before>:0` &mdash; Before: Affect notechart objects before the point.
-  * `<(range-command-time)before>:<(range-command-time)at-or-after>` &mdash; Both: Affect notechart objects near to the point.
-* A `range-command-time` value can be one of:
-  * `*` &mdash; the range is unlimited.
-  * `<(unsigned-int)amount-note>n` specifies the maximum amount of affected notes.
-  * `<range-duration-specifier>` specifies the time/beat range of affected notechart objects (see below).
-* *Proposal* (IID): `<object-time-scope-specifier>`
-  * (Empty) &mdash; override the effect of the whole scrolling path of affected notechart objects.
-  * `<(range-object-time)deactivate>:<(range-object-time)activate>` &mdash; Override the effect of the part of scrolling path of affected notechart objects from `<range-object-time-activate>` (inclusive) before the judgement time to `<range-object-time-deactivate>` (inclusive) before the judgement time of each notechart object.
-    * A `range-object-time` value can be one of:
-      * `*` &mdash; the range is unlimited.
-      * `<range-duration-specifier>` specifies the time/beat duration (inclusive) before the judgement time of each notechart object (see below).
-
-`<approach-specifier>` specifies the time or beat interval and easing method of the approach phase.
-
-* Can be one of:
-  * `<(range-approach)before>, <(range-approach)at-or-after>` &mdash; Start approaching for the specified time duration before the beat position of the command and end approaching at the beat position of the command at-or-before the specified duration interval.
-  * `<(range-approach)both>` &mdash; Both `<before>` & `<at-or-after>` are specified to be `<both>`
-  * (Empty) / `0` / `0:Linear` / `0:0` / `0:Linear, 0:Linear`
-* A `range-approach` value can be one of:
-  * `<range-duration-specifier>` &mdash; (see below).
-  * `<range-duration-specifier>:<(enum-str)easing-function>`
-    * `<(enum-str)easing-function>` specifies the easing functions for the begin or end point of approaching.
-
-`<range-duration-specifier>` specifies the time/beat duration interval of the approach phase and can be one of:
-
-* `<(unsigned-float-seconds)time-duration>` specifies the time duration.
 
 ## TJA Notechart Definition
 
