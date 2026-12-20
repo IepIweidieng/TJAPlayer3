@@ -1,7 +1,7 @@
 # TJA Format and on
 
 * First created: 2022-02-01 (UTC+8)
-* Last changed: 2026-12-13 (UTC+8)
+* Last changed: 2026-12-20 (UTC+8)
 
 Main maintainer of this article: [@IepIweidieng](https://github.com/IepIweidieng)
 
@@ -1096,7 +1096,7 @@ Specify the **b**ack**g**round **image** of the gameplay screen. Override the sk
 
 [***OpenTaiko-OutFox standard spec***](#proposal-komi-spec): (non-mandatory; 1.0-compatible) \
 ***Impact level***: decorative ・・・・・ \
-***First seen in***: ? \
+***First seen in***: (Not in mentioned simulators) \
 ***Reference***: TJA Format Support (vscode extension) \
 ***Scope-fineness***: per&ndash;player-side (?)
 
